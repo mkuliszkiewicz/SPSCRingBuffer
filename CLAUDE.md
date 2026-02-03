@@ -8,14 +8,33 @@ SPSCRingBuffer is a **Single-Producer Single-Consumer (SPSC) lock-free ring buff
 
 ## Build and Test Commands
 
-This is a single-file Swift implementation with no build system. All operations are performed directly:
+Use the Makefile for optimized builds:
 
 ```bash
-# Run all tests and benchmarks
+# Build and run in release mode (recommended)
+make
+
+# Build only (with optimizations)
+make build
+
+# Run tests and benchmarks
+make run
+
+# Run in debug mode (interpreted, slower)
+make debug
+
+# Clean build artifacts
+make clean
+```
+
+Direct Swift commands (without Makefile):
+
+```bash
+# Run in debug mode
 swift Contents.swift
 
-# Compile only (no execution)
-swiftc Contents.swift -o spsc_test
+# Compile with optimizations
+swiftc -O -whole-module-optimization Contents.swift -o spsc_ringbuffer
 ```
 
 The test suite is embedded in `Contents.swift` and runs automatically when executed. Tests include:
@@ -91,6 +110,6 @@ When modifying this implementation:
 ## Performance Characteristics
 
 - Zero allocations after initialization
-- Typical throughput: ~12-50M items/second (depends on item size and contention)
+- Release build throughput: ~60-70M items/second (observed with Int type on Apple Silicon)
 - Cache-efficient with only head/tail pointer contention between threads
 - No spinning or backoff - caller must handle waiting strategies

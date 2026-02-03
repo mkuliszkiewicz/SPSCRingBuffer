@@ -1,0 +1,9 @@
+# Build artifacts
+spsc_ringbuffer
+
+# macOS
+.DS_Store
+
+# Swift
+*.swiftmodule
+*.swiftdoc
